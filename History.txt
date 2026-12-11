@@ -1,0 +1,192 @@
+460  gh repo create lab11-practice --public --clone
+  461  cd lab11-practice
+  462  git branch -m main
+  463  nano index.html
+  464  mkdir -p .github/workflows
+  465  nano .github/workflows/cicd.yml
+  466  git add .
+  467  git commit -m "cicd v1"
+  468  git push -u origin main
+  469  nano index.html
+  470  git add .
+  471  git commit -m "cicd v2"
+  472  git push
+  473  nano index.html
+  474  git add .
+  475  git commit -m "cicd-v3"
+  476  git push
+  477  cd ~/lab9-practice
+  478  git branch
+  479  nano .github/workflows/hello.yml
+  480  git add .
+  481  git commit -m "add hello robot"
+  482  git push
+  483  git checkout -b dev
+  484  echo "hi" > dev.txt
+  485  git add .
+  486  git commit -m "dev test"
+  487  git push -u origin dev
+  488  nano .github/workflows/hello.yml
+  489  git add .
+  490  git commit -m "run on dev"
+  491  git push
+  492  gh auth status
+  493  gh repo clone pearse1104/DevOpsCA2q1
+  494  ls
+  495  cd DevOpsCA2q1
+  496  cd pearse1104/DevOpsCA2q1
+  497  cd devopsCA2q1
+  498  ls
+  499  nano index.html
+  500  nano cicd.yml
+  501  git add .
+  502  nano index.html
+  503  nano cicd.yml
+  504  nano index.html
+  505  git add .
+  506  git commit -m "q1"
+  507  git push -u origin DevOpsCA2q1
+  508  git push -u origin main
+  509  gh auth login
+  510  git push -u origin main
+  511  git add .
+  512  git commit -m "QUESTION 1"
+  513  git push -u origin main
+  514  git push
+  515  cd
+  516  ls
+  517  cd devopsCA2q1
+  518  ls
+  519  d
+  520  cd
+  521  mkdir DevOpsCA2q1
+  522  ls
+  523  cd DevOpsCA2q1
+  524  git add .
+  525  gh repo clone pearse1104/DevOpsCA2q1
+  526  ls
+  527  cd dev
+  528  cd devopsCA2q1
+  529  ls
+  530  nano index.html
+  531  git add .
+  532  git commit -m "question 1"
+  533  git push -u origin main
+  534  cd
+  535  cd DevopsCA2q1
+  536  cd DevOpsCA2q1
+  537  git add .
+nano index.html
+  539  nano cicd.yml
+  540  git add .
+  541  ls
+  542  del devopsCA2q1
+  543  help
+  544  commands
+  545  cmds
+  546  !
+  547  help
+  548  pwd
+  549  ls
+  550  --help
+  551  CMD --help
+  552  CMD --help/man CMD
+  553  man CMD
+  554  --help
+  555  -help
+  556  DELTE devopsca2q1
+  557  cmds
+  558  cd
+  559  clear
+  560  cmds
+  561  !
+  562  cmd
+  563  cd DevopsCA2q1
+  564  cd DevOpsCA2q1
+  565  ls
+  566  chmod +x cicd.yml
+  567  chmod +x index.html
+  568  git add .
+  569  git branch
+  570  mv cicd.yml .github/workflows/
+  571  ls
+  572  CMD --
+  573  ls
+  574  ls -a
+  575  ls
+  576  r- devopsCA2q1
+  577  ls
+  578  whoami > Me.txt
+  579  history > History.txt
+  580  git add Me.txt
+  581  git branch
+  582  git
+  583  chmod +x Me.txt
+  584  chmod +x history.txt
+  585  ls
+  586  nano History.txt
+  587  nano Me.txt
+  588  chmod +x History.txt
+  589  git add History.txt
+  590  nano History.txt
+  591  nano Me.txt
+  592  nano History.txt
+  593  git add History.txt
+  594  git add .
+  595  ls -a
+  596  nano History.txt
+  597  clear
+  598  cd
+  599  gh repo clone pearse1104/DevOpsCA2q2
+  600  cd DevopsCA2q2
+  601  ls
+  602  cd devopsCA2q2
+  603  ls
+  604  nano bash-ci.yml
+  605  git branch
+  606  ls
+  607  git add .
+  608  git commit -m "q2"
+  609  git push -u origin main
+  610  ls
+  611  cd
+  612  ls
+  613  cd devopsCA2q1
+  614  ls
+  615  cd
+  616  ls
+  617  cd DevOpsCA2q1
+  618  ls
+  619  rm devopsCA2q1
+  620  cd
+  621  mkdir DevOpsCA2q2
+  622  cd devopsCA2q2
+  623  ls
+  624  mv bash-ci.yml hello.sh index.html > DevOpsCA2q2
+  625  ls
+  626  rm DevOpsCA2q2
+  627  ls
+  628  mkdir -p .github/workflows
+  629  nano .github/workflows/bash-ci.yml
+  630  nano bash-ci.yml
+  631  nano .github/workflows/bash-ci.yml
+  632  chmod +x bash-ci.yml
+  633  git add .
+  634  git commit m- "bash-ci"
+  635  git commit -m "bash-ci"
+  636  git push -u origin main
+  637  git branch
+  638  git push
+  639  nano .github/workflows/bash-ci.yml
+  640  nano hello.sh
+  641  nano index.html
+  642  nano hello.sh
+  643  nano bash-ci.yml
+  644  git checkout -b BASH-CI
+  645  git status
+  646  git branch main
+  647  git checkout MAIN
+  648  git checkout main
+  649  git merge BASH-CI
+  650  whoami > Me.txt
+  651  history > History.txt
