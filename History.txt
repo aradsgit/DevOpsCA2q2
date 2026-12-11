@@ -1,3 +1,464 @@
+ 1  ? Where do you use GitHub?  [Use arrows to move, type to filter]
+    2  clear
+    3  gh auth login --with-token
+    4  gh auth status
+    5  clear
+    6  gh auth login --with-token
+    7  cleart
+    8  clear
+    9  gh auth login --with-token
+   10  clear
+   11  gh auth login --with-token
+   12  gh auth status
+   13  cd ~/devops
+   14  gh auth setup-git
+   15  cat > q1.sh <<'EOF'
+   16  #!/bin/bash
+   17  # Q1: create a new PUBLIC repo called lab6
+   18  gh repo create lab6 --public --add-readme
+   19  EOF
+   20  chmod +x q1.sh
+   21  ./q1.sh
+   22  gh repo clone aradsgit/lab6
+   23  mv q1.sh lab6/
+   24  cd lab6
+   25  cat > q2.sh <<'EOF'
+   26  #!/bin/bash
+   27  # Q2: add arasolt as a collaborator (push access) on lab6
+   28  gh api -X PUT repos/aradsgit/lab6/collaborators/arasolt -f permission=push
+   29  EOF
+   30  chmod +x q2.sh
+   31  ./q2.sh
+   32  cat > q3.sh <<'EOF'
+   33  #!/bin/bash
+   34  # Q3: check if the collaborator has accepted the invite
+   35  echo "Pending invites:"
+   36  gh api repos/aradsgit/lab6/invitations --jq '.[].invitee.login'
+   37  echo "Collaborators who have accepted:"
+   38  gh api repos/aradsgit/lab6/collaborators --jq '.[].login'
+   39  EOF
+   40  chmod +x q3.sh
+   41  ./q3.sh
+   42  cd ~/devops
+   43  git clone git@github-arasolt:aradsgit/lab6.git lab6-arasolt
+   44  cd lab6-arasolt
+   45  git config user.name "arasolt"
+   46  git config user.email "x00222268@mytudublin.ie"
+   47  echo "pushed by arasolt" > collab-test.txt
+   48  git add collab-test.txt
+   49  git commit -m "Collab test: pushed by arasolt"
+   50  git push origin main
+   51  cd ~/devops/lab6
+   52  cat > q4.sh <<'EOF'
+   53  #!/bin/bash
+   54  # Q4: remove arasolt as a collaborator from lab6
+   55  gh api -X DELETE repos/aradsgit/lab6/collaborators/arasolt
+   56  echo "Collaborators now:"
+   57  gh api repos/aradsgit/lab6/collaborators --jq '.[].login'
+   58  EOF
+   59  chmod +x q4.sh
+   60  ./q4.sh
+   61  cd ~/devops/lab6-arasolt
+   62  echo "second try by arasolt" >> collab-test.txt
+   63  git commit -am "Collab test 2: should fail"
+   64  git push origin main
+   65  cd ~/devops/lab6
+   66  cat > q5.sh <<'EOF'
+   67  #!/bin/bash
+   68  # Q5: create an issue assigned to me with the enhancement label
+   69  gh issue create -R aradsgit/lab6 \
+   70    --title "create helloworld echo file" \
+   71    --body "echo hello Pearse from lab6" \
+   72    --assignee @me \
+   73    --label enhancement
+   74  EOF
+   75  chmod +x q5.sh
+   76  ./q5.sh
+   77  git checkout main
+   78  git pull
+   79  git checkout -b Q12345
+   80  git add q1.sh q2.sh q3.sh q4.sh q5.sh
+   81  git commit -m "Q1-Q5: gh cli answer scripts"
+   82  git push -u origin Q12345
+   83  git branch -a
+   84  cat > q7.sh <<'EOF'
+   85  #!/bin/bash
+   86  # Q7: create a pull request to merge Q12345 into main
+   87  gh pr create -R aradsgit/lab6 \
+   88    --base main \
+   89    --head Q12345 \
+   90    --title "Merge Q12345 into main: Q1-Q5 answer scripts" \
+   91    --body "Adds the gh cli answer scripts q1.sh to q5.sh for lab6."
+   92  EOF
+   93  chmod +x q7.sh
+   94  ./q7.sh
+   95  cat > q8.sh <<'EOF'
+   96  #!/bin/bash
+   97  # Q8: merge pull request #2 (Q12345 -> main), keeping the branch
+   98  gh pr merge 2 -R aradsgit/lab6 --merge
+   99  EOF
+  100  chmod +x q8.sh
+  101  ./q8.sh
+  102  git checkout main
+  103  git pull
+  104  git add q7.sh q8.sh
+  105  git commit -m "Q7-Q8: gh cli answer scripts"
+  106  git push origin main
+  107  ls
+  108  clear
+  109  mkdir practice
+  110  ls
+  111  cd practice
+  112  pwd
+  113  mkdir p1
+  114  cd p1
+  115  nano hi.sh
+  116  cat hi.sh
+  117  bash hi.sh
+  118  git init -b main
+  119  git status
+  120  git add hi.sh
+  121  git status
+  122  git commit -m "version 1"
+  123  git remote add origin
+  124  git remote add origin git@github.com:aradsgit/practiceCA.git
+  125  ssh -T git@github.com
+  126  git push -u origin main
+  127  nano hi.sh
+  128  bash thi.sh
+  129  bash hi.sh
+  130  git status
+  131  git add hi.sh
+  132  git commit -m "version 2"
+  133  git status
+  134  git push
+  135  cd practice
+  136  mkdir p2
+  137  cd p2
+  138  git clone git@github.com:aradsgit/practiceCA.git
+  139  ls
+  140  cd practiceCA
+  141  git log --oneline
+  142  nano hi.sh
+  143  bash hi.sh
+  144  git add hi.sh
+  145  git commit -m "version 3"
+  146  git push
+  147  git log --oneline
+  148  git tag -a p1 d8d5e5a -m "p1"
+  149  git tag -a p2 7544d78 -m "p2"
+  150  git tag -a p3 9014959 -m "p3"
+  151  git tag
+  152  git push origin --tags
+  153  cd ~/practice
+  154  mkdir p2tag
+  155  cd p2tag
+  156  git clone git@github.com:aradsgit/practiceCA.git
+  157  cd practiceCA
+  158  git fetch --tags
+  159  git checkout -b p-test p1
+  160  cat hi.sh
+  161  nano hi.sh
+  162  git add hi.sh
+  163  git commit -m "p-test change"
+  164  git push -u origin p-test
+  165  git add hi.sh
+  166  cd practice
+  167  cd p2
+  168  cd practiceCA
+  169  git switch main
+  170  git pull
+  171  git status
+  172  git switch -c CR201
+  173  nano cr201.sh
+  174  git add cr201.sh
+  175  git commit -m "cr201"
+  176  git push -u origin CR201
+  177  git switch main
+  178  git switch -c CR202
+  179  nano cr202.sh
+  180  git commit -m "cr202"
+  181  git push -u origin CR202
+  182  git switch main
+  183  git pull
+  184  git merge CR202
+  185  GIT PUSH
+  186  git push
+  187  ls
+  188  git switch CR202
+  189  git add cr202.sh
+  190  git commit -m "cr202"
+  191  git push
+  192  git switch main
+  193  git merge CR202
+  194  git push
+  195  git switch main
+  196  git switch -c X-V1
+  197  nano hi.sh
+  198  git add hi.sh
+  199  git commit -m "X-V1"
+  200  git switch main
+  201  git switch -c X-V2
+  202  nano hi.sh
+  203  git add hi.sh
+  204  git commit -m "X-V2"
+  205  git push -u origin X-V1
+  206  git push -u origin X-V2
+  207  git switch main
+  208  git merge X-V1
+  209  git merge X-V2
+  210  GIT STATUS
+  211  git status
+  212  cat hi.sh
+  213  nano hi.sh
+  214  cat hi.sh
+  215  bash hi.sh
+  216  nano hi.sh
+  217  bash hi.sh
+  218  git add hi.sh
+  219  git commit -m "fix conflict, keep ONE(1)"
+  220  git push
+  221  git switch main
+  222  git pull
+  223  git switch -c Y-V1
+  224  nano hi.sh
+  225  git add hi.sh
+  226  git commit -m "Y-V1"
+  227  git switch main
+  228  git switch -c Y-V2
+  229  nano hi.sh
+  230  git add hi.sh
+  231  git commit -m "Y-V2"
+  232  git push -u origin Y-V2
+  233  git branch -a
+  234  git push -u origin Y-V1
+  235  gh auth status
+  236  ssh -T
+  237  ssh -T @git@github.com
+  238  ssh -T git@github.com
+  239  gh auth status
+  240  git config --global user.name
+  241  ls
+  242  ssh -T git@github.com
+  243  ls
+  244  cd x
+  245  cd x00222268
+  246  cd X00222268
+  247  git clone git@github.com:pearse1104/CA1-CLOUD
+  248  ls
+  249  cd CA1-CLOUD
+  250  ls
+  251  bash user.sh
+  252  ls
+  253  git init
+  254  git push -u origin main
+  255  cd
+  256  mkdir devopsCA1cloud
+  257  cd devopsCA1cloud
+  258  git init -b main
+  259  nano user.sh
+  260  cd CA1-CLOUD
+  261  cd
+  262  cd X00222268
+  263  ls
+  264  cd CA1-CLOUD
+  265  ls
+  266  nano user.sh
+  267  cd
+  268  ls
+  269  cd devopsCA1cloud
+  270  ls
+  271  nano user.sh
+  272  git add user.sh
+  273  git commit -m "user"
+  274  git push -u origin main
+  275  git remote add origin git@github.com:aradsgit/devopsCA1cloud
+  276  git push -u origin main
+  277  cd
+  278  cd X00222268
+  279  cd CA1-CLOUD
+  280  ls
+  281  nano myID.txt
+  282  cd
+  283  ls
+  284  cd devopsCA1cloud
+  285  ls
+  286  nano myID.txt
+  287  git add myID.txt
+  288  git commit -m "myID"
+  289  git remote add origin git@github.com:aradsgit/devopsCA1cloud
+  290  git push
+  291  cd
+  292  cd X00222268
+  293  cd
+  294  cd devopsCA1cloud
+  295  git clone git@github.com:pearse1104/X00222268
+  296  git switch -c myCloudBranch
+  297  ls
+  298  nano myID.txt
+  299  git add myID.txt && git commit -m "Second Version" && git push -u origin main
+  300  git switch main
+  301  git merge myCloudBranch
+  302  history > history.txt
+  303  nano history.txt
+  304  git push 
+  305  cd 
+  306  cd X00222268
+  307  git clone git@github.com:pearse1104/X00222268
+  308  git switch -c myCloudBranch
+  309  nano myID.txt
+  310  git add myID.txt && git commit -m "Second Version" && git push -u origin main
+  311  git switch main
+  312  git merge myCloudBranch
+  313  history > history.txt
+  314  history
+  315  mkdir lab9
+  316  cd lab9
+  317  git init -b main
+  318  gh repo create lab --public --source=. --remote=origin
+  319  gh label reate EPIC --color FF0000
+  320  gh label create EPIC --color FF0000
+  321  gh issue create --title "do lab9" --label EPIC --body "lab9 epic"
+  322  gh issue create --title "create validate-data script" --label enhancement --assignee @me --body "bash script"
+  323  gh issue create --title "create yaml test script" --label enhancement --assignee @me --body "github action"
+  324  nano validate-data.sh
+  325  chmod +x validate-data.sh
+  326  ./valiate-date.sh pearse 0871234567
+  327  ./valiate-data.sh pearse 0871234567
+  328  ./validate-data.sh pearse 0871234567
+  329  ./validate-data.sh pearsemccarthyxx 0871234567
+  330  ./validate-data.sh pearse 08712345678
+  331  mkdir -p .github/workflows
+  332  nano .github/workflows/basictests.yml
+  333  git add.
+  334  git commit -m "fixes #2, fixes #3 add scripy and yaml"
+  335  git apush -u origin main
+  336  git add .
+  337  git commit -m "fixes #2, fixes #3 add scripy and yaml"
+  338  git push -u origin main
+  339  gh auth refresh -h github.com -s workflow
+  340  gh auth login -h github.com -s workflow
+  341  git push -u origin main
+  342  git ls-files
+  343  gh run list
+  344  gh run view --log-failed
+  345  gh repo rename lab9
+  346  nano .github/workflows/basictests.yml
+  347  cat > .github/workflows/basictests.yml << 'EOF'
+  348  name: lab9 basic tests
+  349  on:
+  350  push:
+  351  branches: [ main ]
+  352  jobs:
+  353  lab9-basic-tests:
+  354  runs-on: ubuntu-latest
+  355  steps:
+  356  uses: actions/checkout@v4
+  357  name: make executable
+  358  run: chmod +x validate-data.sh
+  359  name: test 1
+  360  run: ./validate-data.sh pearse 0871234567
+  361  name: test 2
+  362  run: ./validate-data.sh pearsemccarthyxx 0871234567
+  363  name: test 3
+  364  run: ./validate-data.sh pearse 08712345678
+  365  EOF
+  366  cat > .github/workflows/basictests.yml << 'EOF'
+  367  name: lab9 basic tests
+  368  on:
+  369  push:
+  370  branches: [ main ]
+  371  jobs:
+  372  lab9-basic-tests:
+  373  runs-on: ubuntu-latest
+  374  steps:
+  375  uses: actions/checkout@v4
+  376  name: make executable
+  377  run: chmod +x validate-data.sh
+  378  name: test 1
+  379  run: ./validate-data.sh pearse 0871234567
+  380  name: test 2
+  381  run: ./validate-data.sh pearsemccarthyxx 0871234567
+  382  name: test 3
+  383  run: ./validate-data.sh pearse 08712345678
+  384  EOF
+  385  git add .
+  386  git commit -m "fixes #3 fix yaml spacing"
+  387  git push
+  388  git run list
+  389  gh run list
+  390  gh run view 43425276268
+  391  name: lab9 basic tests
+  392  on: {push: {branches: [main]}}
+  393  jobs: {lab9-basic-tests: {runs-on: ubuntu-latest, steps: [{uses: actions/checkout@v4}, {name: make executable, run: chmod +x validate-data.sh}, {name: test 1, run: ./validate-data.sh pearse 0871234567}, {name: test 2, run: ./validat
+e-data.sh pearsemccarthyxx 0871234567}, {name: test 3, run: ./validate-data.sh pearse 08712345678}]}}
+  394  name: lab9 basic tests
+  395  on: {push: {branches: [main]}}
+  396  jobs: {lab9-basic-tests: {runs-on: ubuntu-latest, steps: [{uses: actions/checkout@v4}, {name: make executable, run: chmod +x validate-data.sh}, {name: test 1, run: ./validate-data.sh pearse 0871234567}, {name: test 2, run: ./validat
+e-data.sh pearsemccarthyxx 0871234567}, {name: test 3, run: ./validate-data.sh pearse 08712345678}]}}
+  397  GIT PULL
+  398  git pull
+  399  tar xvf doc.tar
+  400  cd docker-bash
+  401  ls
+  402  nano dockerfile
+  403  docker build -t bash .
+  404  docker run -t bash
+  405  cd
+  406  cd docker-py2test
+  407  docker build -t py2test .
+  408  docker run --name py2test py2test
+  409  cat dockerfile
+  410  cd ../docker-py3test
+  411  nano Dockerfile
+  412  docker build -t py3test .
+  413  nano Dockerfile
+  414  docker build -t py3test .
+  415  docker run --name py3test py3test
+  416  docker ps -a
+  417  docker images
+  418  cd
+  419  docker run -it debian bash]
+  420  docker ps
+  421  gh auth status
+  422  gh repo create lab9-practice --public --clone
+  423  cd lab9-practice
+  424  gh label create EPIC --color 8000FF
+  425  gh issue create --title "do lab9" --label EPIC --assignee @me --body "main lab task"
+  426  gh issue create --title "create validate-data script" --label enhancement --assignee @me --body "script to check name and mobile length"
+  427  nano validate-data.sh
+  428  chmod +x validate-data.sh
+  429  ./validate-data.sh "pearse mccarthy" "0831122334"
+  430  ./validate-data.sh "pearse mccarthy" "08311223344"
+  431  ./validate-data.sh "pearseT mccarthy" "0831122334"
+  432  gh issue create --title "create yaml test script" --label enhancement --assignee @me --body "github action to run the 3 tests"
+  433  mkdir -p .github/workflows
+  434  nano .github/workflows/basictests.yml
+  435  git add .
+  436  git commit -m "add validate script and yml test"
+  437  git push
+  438  git branch -m main
+  439  git push -u origin main
+  440  git checkout -b test
+  441  nano validate-data.sh
+  442  git add .
+  443  git commit -m "max name length 20"
+  444  git push -u origin test
+  445  nano .github/workflows/basictests.yml
+  446  git add .
+  447  git commit -m "run on test branch"
+  448  git push
+  449  history > history.txt
+  450  git add .
+  451  git commit -m "add history"
+  452  git push
+  453  git checkout main
+  454  git merge test
+  455  git push
+  456  gh issue close 2
+  457  gh issue close 3
+  458  gh issue close 1
+  459  cd ~
   460  gh repo create lab11-practice --public --clone
   461  cd lab11-practice
   462  git branch -m main
@@ -76,7 +537,7 @@
   535  cd DevopsCA2q1
   536  cd DevOpsCA2q1
   537  git add .
-nano index.html
+  538  nano index.html
   539  nano cicd.yml
   540  git add .
   541  ls
@@ -190,3 +651,8 @@ nano index.html
   649  git merge BASH-CI
   650  whoami > Me.txt
   651  history > History.txt
+  654  git add .
+  655  git commit -m "i tried pushing this"
+  656  git push 
+  657  git push origin main
+  658  history
