@@ -1,4 +1,4 @@
-460  gh repo create lab11-practice --public --clone
+  460  gh repo create lab11-practice --public --clone
   461  cd lab11-practice
   462  git branch -m main
   463  nano index.html
