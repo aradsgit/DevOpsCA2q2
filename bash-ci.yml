@@ -2,7 +2,7 @@ name: devops ca2 CI/CD Pipeline
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, BASH CI ]
     paths:
       - '**.htm' # Only triggers if an HTML file is added or modified
 
